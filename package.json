@@ -1,0 +1,66 @@
+{
+  "name": "courseops",
+  "version": "1.0.0",
+  "description": "课程研发运营智能体：基于 deepagents 的多层代理系统",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "courseops": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json && tsc -p web/tsconfig.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "dev": "node --import tsx src/index.ts",
+    "start": "node dist/index.js",
+    "demo": "node --import tsx src/index.ts --auto-approve \"为一门 AIGC 应用开发课程做上线前的完整评审与运营准备\"",
+    "web": "node --import tsx src/server/main.ts",
+    "web:dev": "concurrently -k -n api,ui \"node --import tsx --watch src/server/main.ts\" \"vite\"",
+    "web:build": "vite build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kayla-wang/CourseOps.git"
+  },
+  "keywords": [
+    "deepagents",
+    "langgraph",
+    "courseops",
+    "agent"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Kayla-wang/CourseOps/issues"
+  },
+  "homepage": "https://github.com/Kayla-wang/CourseOps#readme",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@langchain/core": "^1.5.1",
+    "@langchain/langgraph": "^1.7.5",
+    "@langchain/openai": "^1.8.5",
+    "deepagents": "^1.17.1",
+    "dotenv": "^18.0.10",
+    "hono": "^4.13.23",
+    "langchain": "^1.6.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "tsup": "^9.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}
